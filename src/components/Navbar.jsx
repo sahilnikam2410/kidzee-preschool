@@ -92,6 +92,9 @@ export default function Navbar() {
 
             {/* CTA + Mobile toggle */}
             <div className="flex items-center gap-3">
+              <Link to="/login" className="hidden md:inline-block text-sm font-semibold text-gray hover:text-primary transition-colors">
+                Login
+              </Link>
               <Link to="/admissions" className="hidden md:inline-block btn-primary text-sm !px-6 !py-2">
                 Enroll Now
               </Link>
