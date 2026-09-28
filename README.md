@@ -1,16 +1,50 @@
-# React + Vite
+# Preschool Website & Dashboards
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A multi-page preschool website with role-based dashboards for admins, teachers and parents. Built with React 19, Vite and Tailwind CSS v4.
 
-Currently, two official plugins are available:
+> Frontend demo. Login and dashboard data come from mock data in `src/data/`. There is no backend yet, so do not use it for real student records.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+**Public site:** Home, About, Programs, Admissions, Centres, Franchise, Blog and Contact pages, with an animated hero, stats counters, a testimonial slider and a partner marquee.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+**Dashboards** (protected routes, one per role):
 
-## Expanding the ESLint configuration
+| Role | Pages |
+|---|---|
+| Admin | Overview, students, teachers, enquiries, messages, settings |
+| Teacher | Overview, students, attendance, schedule, messages |
+| Parent | Overview, child profile, attendance, progress, fees, messages |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Stack
+
+React 19 · React Router 7 · Vite · Tailwind CSS v4 · Framer Motion · Swiper · React Icons
+
+## Run locally
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:5173.
+
+```bash
+npm run build     # production build to dist/
+npm run preview   # serve the build
+```
+
+## Structure
+
+```
+src/
+├── pages/        public site pages
+├── components/   site sections (hero, programs, stats, testimonials…)
+├── dashboard/    admin/, teacher/, parent/ dashboards + shared components
+├── context/      AuthContext (mock auth)
+└── data/         siteData.js, dashboardData.js
+```
+
+## Deploy
+
+`render.yaml` deploys it as a Render static site with SPA rewrites to `index.html`.
